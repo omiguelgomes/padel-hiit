@@ -50,6 +50,8 @@ export default function Player() {
       snapshotRef.current = pending;
       const flat = flattenWorkout(pending.exercises, pending.settings);
       stepsRef.current = flat;
+      // One-off hand-off from History; it can only be taken once, on mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSteps(flat);
       setRemaining(flat[0]?.durationSecs ?? 0);
       setLoaded(true);
@@ -115,6 +117,8 @@ export default function Player() {
       beepPlayer.seekTo(0);
       beepPlayer.play();
     }
+    // The countdown reaching zero is what advances the workout.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (remaining === 0 && loaded) goNext();
     // goNext reads `index` from this render's closure; effect re-runs each render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
