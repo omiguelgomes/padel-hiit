@@ -9,9 +9,9 @@ import { colors } from "../../theme";
 type IoniconName = ComponentProps<typeof Ionicons>["name"];
 
 function tabIcon(focused: IoniconName, unfocused: IoniconName) {
-  return ({ color, size, focused: isFocused }: { color: ColorValue; size: number; focused: boolean }) => (
-    <Ionicons name={isFocused ? focused : unfocused} size={size} color={color} />
-  );
+  return function TabIcon({ color, size, focused: isFocused }: { color: ColorValue; size: number; focused: boolean }) {
+    return <Ionicons name={isFocused ? focused : unfocused} size={size} color={color} />;
+  };
 }
 
 export default function AppLayout() {

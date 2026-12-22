@@ -2,7 +2,7 @@
 // Bright, clean, modern, sporty (padel/tennis energy). No external deps.
 
 export const colors = {
-  // Brand blue (matches app.json splash #208AEF), refined for UI.
+  // Brand blue (matches the icon and splash in app.json), refined for UI.
   primary: "#2563EB",
   primaryDark: "#1D4ED8",
   primarySoft: "#EFF4FF",
